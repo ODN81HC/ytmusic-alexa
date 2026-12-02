@@ -1,0 +1,21 @@
+services:
+  ytmusic-alexa:
+    build: .
+    container_name: ytmusic-alexa
+    restart: unless-stopped
+    environment:
+      - PUBLIC_URL=<YOUR_NGROK_URL_DOMAIN>
+    volumes:
+      - .:/root/ytmusic-alexa
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: ytmusic-ngrok
+    restart: unless-stopped
+    depends_on:
+      - ytmusic-alexa
+    command: http --url=<YOUR_NGROK_URL_DOMAIN> ytmusic-alexa:5000
+    environment:
+      - NGROK_AUTHTOKEN=<YOUR_NGROK_TOKEN>
+    ports:
+      - "127.0.0.1:4040:4040"

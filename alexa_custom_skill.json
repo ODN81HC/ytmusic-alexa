@@ -1,0 +1,33 @@
+{
+    "interactionModel": {
+    "languageModel": {
+        "invocationName": "your skill name",
+        "intents": [
+        {
+            "name": "PlayMusicIntent",
+            "slots": [
+            {
+                "name": "query",
+                "type": "AMAZON.SearchQuery"
+            }
+            ],
+            "samples": [
+            "play {query}",
+            "play the song {query}",
+            "play music by {query}",
+            "search for {query}",
+            "listen to {query}"
+            ]
+        },
+        { "name": "AMAZON.PauseIntent", "samples": [] },
+        { "name": "AMAZON.ResumeIntent", "samples": [] },
+        { "name": "AMAZON.NextIntent", "samples": [] },
+        { "name": "AMAZON.PreviousIntent", "samples": [] },
+        { "name": "AMAZON.StopIntent", "samples": [] },
+        { "name": "AMAZON.CancelIntent", "samples": [] },
+        { "name": "AMAZON.HelpIntent", "samples": [] }
+        ],
+        "types": []
+    }
+    }
+}
